@@ -5,10 +5,7 @@
 \usepackage{color}
 % IPA
 \usepackage{tipa}
-\usepackage[scale=2]{ccicons}
 \usepackage{amssymb}
-% Define the colours we use for E and I in all graphs
-\usepackage{jneurosci}
 \usepackage{subcaption}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -52,7 +49,7 @@
 \renewcommand{\footnoterule}{}
 
 %% title %%
-\title{KLEA: Knowledge vaLidated Expert AI Assistant}
+\title{\includegraphics[scale=0.5]{99_images/klea-logo.png}\\KLEA: Knowledge vaLidated Expert AI Assistant}
 \author[Ankur Sinha]{\textbf{Ankur Sinha}, Khanak Khandelwal, Padraig Gleeson\\\\\textbf{Gleeson Lab} of Open Neuroscience \& AI\\Dept. of Neuroscience Physiology \& Pharmacology\\University College London, UK\\}
 \date{UCL NeuroAI Conference, Nov 11, 2026}
 
@@ -66,7 +63,37 @@
 \end{frame}
 %% Three slides for 5 minutes seems good
 %% So, 30 slides at most for 50 minutes
+\begin{frame}[c]{AI agents: completion is not correctness}
+  Correctness left to user.
+
+  Empirical testing based validation.
+
+  Flat ReAct loop: reviewing a paper you wrote, biased.
+\end{frame}
+\begin{frame}[c]{KLEA: correctness by design}
+  Klea separates planner/executer/validator
+
+  Planning carries fixed goal (no drift), steps carry success criteria before they run.
+\end{frame}
+\begin{frame}[c]{KLEA: answers grounded in curated sources}
+  KLEA makes use of curated information a necessary step.
+
+  Hybrid semantic + text search for retrieving information from user provided sources.
+\end{frame}
+\begin{frame}[c]{KLEA: where are we now}
+  General task agent complete. Includes tool calls etc.
+  Web and terminal user interfaces.
+  Use any model and inference provider.
+
+  Scientific mode: in progress; mandatory information retrieval.
+  Benchmarking.
+\end{frame}
 \begin{frame}[c]
-  Klea is awesome
+  \begin{center}
+    \includegraphics[width=0.8\textwidth]{99_images/klea-logo.png}\\
+    {\huge\url{https://klea.science}}\\\vspace{2em}
+
+    MIT licensed\\Unrestricted (academic and commercial) use.
+  \end{center}
 \end{frame}
 \end{document}
