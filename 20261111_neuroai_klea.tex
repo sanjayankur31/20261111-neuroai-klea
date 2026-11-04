@@ -1,0 +1,72 @@
+%% Ankur Sinha
+
+%% packages %%
+% support for coloured text
+\usepackage{color}
+% IPA
+\usepackage{tipa}
+\usepackage[scale=2]{ccicons}
+\usepackage{amssymb}
+% Define the colours we use for E and I in all graphs
+\usepackage{jneurosci}
+\usepackage{subcaption}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+% \usepackage[style=nature,backend=biber,autocite=footnote]{biblatex}
+% \addbibresource{/home/asinha/Documents/01_Readables/00_research_papers/bibliography/masterbib.bib}
+% \renewcommand*{\bibfont}{\tiny}
+\usepackage[sfdefault]{roboto}
+% for strike through
+\usepackage[normalem]{ulem}
+% links, urls, refs
+\definecolor{links}{HTML}{2A1B81}
+% Fedora blue for the theme
+\definecolor{FedoraBlue}{HTML}{2A1B81}
+\usepackage{hyperref}
+\hypersetup{colorlinks,linkcolor=Green,urlcolor=links}
+% graphics
+\usepackage{graphicx}
+% algorithm
+\usepackage{algorithmic}
+\usepackage{textcomp}
+\usepackage{wrapfig}
+\usepackage{textgreek}
+\usepackage{euler}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{minted}
+\usepackage{csquotes}
+% beamer theme
+% use defaults for theme
+\usetheme[numbering=fraction]{metropolis}
+\usefonttheme[onlymath]{serif}
+\setbeamerfont{footnote}{size=\tiny}
+\setbeamerfont{caption}{size=\tiny}
+\setbeamercolor{alerted text}{fg=Green}
+\setbeamerfont{note page}{size=\small}
+
+% Not needed in metropolis, but in general footnote citation fixes: https://tex.stackexchange.com/questions/44217/how-can-i-stop-footcite-from-hijacking-my-beamer-columns
+% how to use multiple references to the same footnote: https://tex.stackexchange.com/questions/27763/beamer-multiple-references-to-the-same-footnote
+
+% Disable footnoterule
+\renewcommand{\footnoterule}{}
+
+%% title %%
+\title{KLEA: Knowledge vaLidated Expert AI Assistant}
+\author[Ankur Sinha]{\textbf{Ankur Sinha}, Khanak Khandelwal, Padraig Gleeson\\\\\textbf{Gleeson Lab} of Open Neuroscience \& AI\\Dept. of Neuroscience Physiology \& Pharmacology\\University College London, UK\\}
+\date{UCL NeuroAI Conference, Nov 11, 2026}
+
+%% document begins %%
+\begin{document}
+
+
+% title frame %%
+\begin{frame}
+  \titlepage{}
+\end{frame}
+%% Three slides for 5 minutes seems good
+%% So, 30 slides at most for 50 minutes
+\begin{frame}[c]
+  Klea is awesome
+\end{frame}
+\end{document}
