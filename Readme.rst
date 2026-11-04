@@ -1,5 +1,4 @@
-Slides for my data-club presentation to the lab.
+Slides for 4 minute lightening talk presentation on KLEA at the UCL NeuroAI conference, 2026.
 
-Licence: CC by SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
 
-Some resources listed in the slides are not public.
+Private. PDF to be made available.
