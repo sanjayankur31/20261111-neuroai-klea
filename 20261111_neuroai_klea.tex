@@ -17,8 +17,6 @@
 \usepackage[normalem]{ulem}
 % links, urls, refs
 \definecolor{links}{HTML}{2A1B81}
-% Fedora blue for the theme
-\definecolor{FedoraBlue}{HTML}{2A1B81}
 \usepackage{hyperref}
 \hypersetup{colorlinks,linkcolor=Green,urlcolor=links}
 % graphics
@@ -40,7 +38,7 @@
 \usefonttheme[onlymath]{serif}
 \setbeamerfont{footnote}{size=\tiny}
 \setbeamerfont{caption}{size=\tiny}
-\setbeamercolor{alerted text}{fg=Green}
+\setbeamercolor{alerted text}{fg=PineGreen}
 \setbeamerfont{note page}{size=\small}
 
 % Not needed in metropolis, but in general footnote citation fixes: https://tex.stackexchange.com/questions/44217/how-can-i-stop-footcite-from-hijacking-my-beamer-columns
@@ -68,10 +66,10 @@
 %% So, 30 slides at most for 50 minutes
 \begin{frame}[c]{AI agents: completion is not correctness}
   \begin{columns}
-    \begin{column}{0.45\textwidth}
-      \includegraphics[keepaspectratio,width=1.05\textwidth]{99_images/flat-react-loop.png}
+    \begin{column}{0.5\textwidth}
+      \includegraphics[keepaspectratio,width=1.10\textwidth]{99_images/flat-react-loop.png}
     \end{column}
-    \begin{column}{0.65\textwidth}
+    \begin{column}{0.5\textwidth}
       \begin{itemize}
         \note[item]{Standard usage of general coding agents: Claude/Codex/Co-pilot/Opencode uses a flat ReAct Loop (reason-action) where the same llm instance plans, decides requirements, executes AND evaluates completion.}
         \item LLM \alert{hypothesizes}
@@ -86,19 +84,19 @@
   \pause{}
 
   \vspace{2em}
-  Similar to reviewing a paper \alert{\underline{\emph{you wrote}}}.
+  Similar to \alert{\emph{reviewing your own paper}}
 
-  Correctness is left to the user to verify.
+  Correctness is left to the user to verify
 
-  \alert{Weak} guarantee of correctness.
+  \alert{Weak} guarantee of correctness
 \end{frame}
 
 \begin{frame}[c]{KLEA's architecture separates concerns}
   \begin{columns}
     \begin{column}{0.45\textwidth}
-      \includegraphics[keepaspectratio,width=1.05\textwidth]{99_images/klea-arch.png}
+      \includegraphics[keepaspectratio,width=1.15\textwidth]{99_images/klea-arch.png}
     \end{column}
-    \begin{column}{0.65\textwidth}
+    \begin{column}{0.55\textwidth}
       \begin{itemize}
         \note[item]{This is a well known issue. The solution KLEA uses is to split the agent into distinct LLM invocations that are provided only the information they need to carry out their function}
         \item \alert{Separate LLMs} hypothesize, execute, and review.
@@ -110,56 +108,50 @@
   \end{columns}
   \pause{}
 
-  \vspace{2em}
+  \vspace{1em}
   Prevents biases, assumptions leaking between LLMs.
 
   Prevents "gaming" success criteria to force completion.
 
-  Strengthens correctness guarantee.
+  \alert{Strengthens} correctness guarantee.
 \end{frame}
-\begin{frame}[c]{KLEA anchors LLMs in curated evidence}
+\begin{frame}[c]{KLEA: anchor LLMs in curated evidence (in progress)}
   \begin{columns}
-    \begin{column}{0.45\textwidth}
-      \includegraphics[keepaspectratio,width=1.05\textwidth]{99_images/klea-arch-info.png}
+    \begin{column}{0.5\textwidth}
+      \includegraphics[keepaspectratio,width=1\textwidth]{99_images/klea-arch-info.png}
     \end{column}
-    \begin{column}{0.65\textwidth}
+    \begin{column}{0.55\textwidth}
       \begin{itemize}
         \note[item]{While all of this improves correctness, and reduced hallucinations, it does not guarantee that the information being used by the LLMs is correct. This is especially critical for research work.}
         \note[item]{General agents rely heavily on their training (parametric) memory. They decide if and what information they need to look up or reference. This increases the chances of hallucinations, weakening the guarantee for correctness.}
-        \item Agents: \alert{LLMs decide} when they need to confirm information; rely on training data (hallucination heavy)
+        \item Agents:\ \alert{LLMs decide} when they need to confirm information; rely on training data (\alert{hallucination-prone})
         \note[item]{KLEA takes a different approach. It adds referencing evidence as a compulsory step in the loop. If nodes cannot reference evidence, they fail, and ask the user for sources.}
-        \item KLEA: nodes \alert{must reference} evidence, or \alert{fail}
+        \item KLEA:\ nodes \alert{reference} evidence, or \alert{fail to proceed}
       \end{itemize}
     \end{column}
   \end{columns}
 
   \vspace{1em}
-  Provides complete reference/provenance chain.
+  Provides reference/provenance chain
 
-  Further strengthens correctness guarantee.
+  \alert{Further strengthens} correctness guarantee
 \end{frame}
 \begin{frame}[c]{KLEA: where are we now}
   \begin{center}
-    \includegraphics[keepaspectratio,width=0.55\textwidth]{99_images/klea-screenshot.png}
+    \includegraphics[keepaspectratio,width=0.90\textwidth]{99_images/klea-screenshot.png}
   \end{center}
-  \vspace{-2ex}
-  \alert{Complete:}
-    \begin{itemize}
-      \item General task agent
-    \end{itemize}
-    In progress:
-    \begin{itemize}
-      \item \alert{Scientific mode}: evidence anchored mode
-      \item \alert{Benchmarking:} metrics on correctness, performance
-    \end{itemize}
-    Release expected in \alert{\underline{\emph{before holiday season}}}.
+      \begin{itemize}
+        \item \alert{General task agent}: in QA/testing, pending release
+        \item In progress: \alert{scientific mode}, benchmarking
+      \end{itemize}
+      Release expected around new year
 \end{frame}
 \begin{frame}[c]
   \begin{center}
     \includegraphics[width=0.8\textwidth]{99_images/klea-logo.png}\\
     {\huge\url{https://klea.science}}\\\vspace{2em}
 
-    MIT licensed\\Unrestricted (academic \& commercial) use\\\vspace{1em}Contributions \& collaborations welcome.
+    MIT licensed\\Unrestricted (academic \& commercial) use\\\vspace{1em}Contributions \& collaborations welcome
   \end{center}
 \end{frame}
 \end{document}
