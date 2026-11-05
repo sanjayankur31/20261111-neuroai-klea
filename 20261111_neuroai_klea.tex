@@ -64,21 +64,69 @@
 %% Three slides for 5 minutes seems good
 %% So, 30 slides at most for 50 minutes
 \begin{frame}[c]{AI agents: completion is not correctness}
-  Correctness left to user.
+  \begin{columns}
+    \begin{column}{0.45\textwidth}
+      \includegraphics[keepaspectratio,width=1.05\textwidth]{99_images/flat-react-loop.png}
+    \end{column}
+    \begin{column}{0.65\textwidth}
+      \begin{itemize}
+        \note[item]{Standard usage of general coding agents: Claude/Codex/Co-pilot/Opencode uses a flat ReAct Loop (reason-action) where the same llm instance plans, decides requirements, executes AND evaluates completion.}
+        \item LLM \alert{plans}
+        \item LLM \alert{decides requirements}
+        \item LLM \alert{executes}
+          \pause
+        \note[item]{This means the same assumptions and biases that were present while designing the task plan persist during evaluation.}
+        \item LLM \alert{evaluates} completion
+          \pause
+        \item Correctness left to the user
+        \note[item]{Completion is tested empirically, unit tests and so on, which while useful, is still black box testing.}
+        \note[item]{Final correctness is still left to us, the user.}
+      \end{itemize}
+    \end{column}
+  \end{columns}
 
-  Empirical testing based validation.
+  \vspace{1cm}
+  Akin to reviewing a paper you designed, executed, and wrote.
 
-  Flat ReAct loop: reviewing a paper you wrote, biased.
+  Weak guarantee of correctness.
 \end{frame}
-\begin{frame}[c]{KLEA: correctness by design}
-  Klea separates planner/executer/validator
 
-  Planning carries fixed goal (no drift), steps carry success criteria before they run.
+\begin{frame}[c]{KLEA's architecture separates concerns}
+  \begin{columns}
+    \begin{column}{0.45\textwidth}
+      \includegraphics[keepaspectratio,width=1.05\textwidth]{99_images/klea-arch.png}
+    \end{column}
+    \begin{column}{0.65\textwidth}
+      \begin{itemize}
+        \note[item]{This is a well known issue. The solution KLEA uses is to split the agent into distinct LLM invocations that are provided only the information they need to carry out their function}
+        \item \alert{Separate LLMs} plan, execute, evaluate
+        \note[item]{For example, in KLEA, the planner sets the overall goal and plan steps. The plan and each step have a success criteria. The executor takes only these steps and decides on actions that are required. The evaluator sees the steps, the success criteria, and the execution output to decide if a step was completed.}
+        \item Information to each LLM is tightly controlled
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{1cm}
+  Prevents biases, assumptions leaking between LLMs.
+
+  Improves correctness guarantee.
 \end{frame}
-\begin{frame}[c]{KLEA: answers grounded in curated sources}
+\begin{frame}[c]{KLEA anchors answers in curated information sources}
+  \begin{columns}
+    \begin{column}{0.45\textwidth}
+      \includegraphics[keepaspectratio,width=1.05\textwidth]{99_images/klea-arch-info.png}
+    \end{column}
+    \begin{column}{0.65\textwidth}
+      \begin{itemize}
+        \note[item]{While all of this improves correctness, and reduced hallucinations, it does not guarantee that the information being used by the LLMs is correct. This is especially critical for research work.}
+        \item LLMs grounded in user provided curated information.
+        \item Information to each LLM is tightly controlled
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{1cm}
   KLEA makes use of curated information a necessary step.
-
-  Hybrid semantic + text search for retrieving information from user provided sources.
 \end{frame}
 \begin{frame}[c]{KLEA: where are we now}
   General task agent complete. Includes tool calls etc.
