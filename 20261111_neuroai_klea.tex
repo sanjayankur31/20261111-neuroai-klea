@@ -33,6 +33,7 @@
 \usepackage{booktabs}
 \usepackage{minted}
 \usepackage{csquotes}
+\usepackage[export]{adjustbox}
 % beamer theme
 % use defaults for theme
 \usetheme[numbering=fraction]{metropolis}
@@ -48,10 +49,12 @@
 % Disable footnoterule
 \renewcommand{\footnoterule}{}
 
+\setbeamertemplate{frame footer}{\includegraphics[valign=c,raise=8ex,keepaspectratio,height=1em]{99_images/klea-logo.png}\quad{}UCL NeuroAI Conference. Nov 11, 2026}
 %% title %%
 \title{\includegraphics[scale=0.5]{99_images/klea-logo.png}\\KLEA: Knowledge vaLidated Expert AI Assistant}
-\author[Ankur Sinha]{\textbf{Ankur Sinha}, Khanak Khandelwal, Padraig Gleeson\\\\\textbf{Gleeson Lab} of Open Neuroscience \& AI\\Dept. of Neuroscience Physiology \& Pharmacology\\University College London, UK\\}
-\date{UCL NeuroAI Conference, Nov 11, 2026}
+\author[Ankur Sinha]{\textbf{Ankur Sinha}, Khanak Khandelwal, Padraig Gleeson\\\textbf{Gleeson Lab} of Open Neuroscience \& AI\\Dept.\ of Neuroscience Physiology \& Pharmacology\\University College London, UK\\}
+\date{}
+%\date{UCL NeuroAI Conference, Nov 11, 2026}
 
 %% document begins %%
 \begin{document}
@@ -71,24 +74,23 @@
     \begin{column}{0.65\textwidth}
       \begin{itemize}
         \note[item]{Standard usage of general coding agents: Claude/Codex/Co-pilot/Opencode uses a flat ReAct Loop (reason-action) where the same llm instance plans, decides requirements, executes AND evaluates completion.}
-        \item LLM \alert{plans}
-        \item LLM \alert{decides requirements}
-        \item LLM \alert{executes}
-          \pause
+        \item LLM \alert{hypothesizes}
+        \item LLM \alert{runs analyses}
         \note[item]{This means the same assumptions and biases that were present while designing the task plan persist during evaluation.}
-        \item LLM \alert{evaluates} completion
-          \pause
-        \item Correctness left to the user
+        \item LLM \alert{reviews} completion
         \note[item]{Completion is tested empirically, unit tests and so on, which while useful, is still black box testing.}
         \note[item]{Final correctness is still left to us, the user.}
       \end{itemize}
     \end{column}
   \end{columns}
+  \pause{}
 
-  \vspace{1cm}
-  Akin to reviewing a paper you designed, executed, and wrote.
+  \vspace{2em}
+  Similar to reviewing a paper \alert{\underline{\emph{you wrote}}}.
 
-  Weak guarantee of correctness.
+  Correctness is left to the user to verify.
+
+  \alert{Weak} guarantee of correctness.
 \end{frame}
 
 \begin{frame}[c]{KLEA's architecture separates concerns}
@@ -99,19 +101,23 @@
     \begin{column}{0.65\textwidth}
       \begin{itemize}
         \note[item]{This is a well known issue. The solution KLEA uses is to split the agent into distinct LLM invocations that are provided only the information they need to carry out their function}
-        \item \alert{Separate LLMs} plan, execute, evaluate
+        \item \alert{Separate LLMs} hypothesize, execute, and review.
         \note[item]{For example, in KLEA, the planner sets the overall goal and plan steps. The plan and each step have a success criteria. The executor takes only these steps and decides on actions that are required. The evaluator sees the steps, the success criteria, and the execution output to decide if a step was completed.}
-        \item Information to each LLM is tightly controlled
+        \note[item]{The executor or evaluator cannot modify the step or its success criteria. These are set before they run.}
+        \item Each LLM role \alert{only owns} its output (hypothesis/commands/review feedback).
       \end{itemize}
     \end{column}
   \end{columns}
+  \pause{}
 
-  \vspace{1cm}
+  \vspace{2em}
   Prevents biases, assumptions leaking between LLMs.
 
-  Improves correctness guarantee.
+  Prevents "gaming" success criteria to force completion.
+
+  Strengthens correctness guarantee.
 \end{frame}
-\begin{frame}[c]{KLEA anchors answers in curated information sources}
+\begin{frame}[c]{KLEA anchors LLMs in curated evidence}
   \begin{columns}
     \begin{column}{0.45\textwidth}
       \includegraphics[keepaspectratio,width=1.05\textwidth]{99_images/klea-arch-info.png}
@@ -119,29 +125,41 @@
     \begin{column}{0.65\textwidth}
       \begin{itemize}
         \note[item]{While all of this improves correctness, and reduced hallucinations, it does not guarantee that the information being used by the LLMs is correct. This is especially critical for research work.}
-        \item LLMs grounded in user provided curated information.
-        \item Information to each LLM is tightly controlled
+        \note[item]{General agents rely heavily on their training (parametric) memory. They decide if and what information they need to look up or reference. This increases the chances of hallucinations, weakening the guarantee for correctness.}
+        \item Agents: \alert{LLMs decide} when they need to confirm information; rely on training data (hallucination heavy)
+        \note[item]{KLEA takes a different approach. It adds referencing evidence as a compulsory step in the loop. If nodes cannot reference evidence, they fail, and ask the user for sources.}
+        \item KLEA: nodes \alert{must reference} evidence, or \alert{fail}
       \end{itemize}
     \end{column}
   \end{columns}
 
-  \vspace{1cm}
-  KLEA makes use of curated information a necessary step.
+  \vspace{1em}
+  Provides complete reference/provenance chain.
+
+  Further strengthens correctness guarantee.
 \end{frame}
 \begin{frame}[c]{KLEA: where are we now}
-  General task agent complete. Includes tool calls etc.
-  Web and terminal user interfaces.
-  Use any model and inference provider.
-
-  Scientific mode: in progress; mandatory information retrieval.
-  Benchmarking.
+  \begin{center}
+    \includegraphics[keepaspectratio,width=0.55\textwidth]{99_images/klea-screenshot.png}
+  \end{center}
+  \vspace{-2ex}
+  \alert{Complete:}
+    \begin{itemize}
+      \item General task agent
+    \end{itemize}
+    In progress:
+    \begin{itemize}
+      \item \alert{Scientific mode}: evidence anchored mode
+      \item \alert{Benchmarking:} metrics on correctness, performance
+    \end{itemize}
+    Release expected in \alert{\underline{\emph{before holiday season}}}.
 \end{frame}
 \begin{frame}[c]
   \begin{center}
     \includegraphics[width=0.8\textwidth]{99_images/klea-logo.png}\\
     {\huge\url{https://klea.science}}\\\vspace{2em}
 
-    MIT licensed\\Unrestricted (academic and commercial) use.
+    MIT licensed\\Unrestricted (academic \& commercial) use\\\vspace{1em}Contributions \& collaborations welcome.
   \end{center}
 \end{frame}
 \end{document}

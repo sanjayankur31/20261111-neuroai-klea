@@ -94,7 +94,7 @@
          id="tspan3"
          style="font-size:8.46667px;fill:#008080;stroke:#008080;stroke-width:0.264583"
          x="41.567627"
-         y="62.099689">Environment</tspan></text>
+         y="62.099689">Data/Code</tspan></text>
     <path
        style="fill:none;stroke:#008000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#RoundedArrow)"
        d="M 90.680275,26.965138 C 154.55965,-14.413476 8.9541842,-12.887853 61.874998,26.249999"
@@ -103,14 +103,14 @@
     <text
        xml:space="preserve"
        style="font-size:8.46667px;line-height:1.15;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#008000;stroke:#008000;stroke-width:0.264583"
-       x="78.855873"
-       y="16.896313"
+       x="78.326706"
+       y="13.721314"
        id="text5"><tspan
          sodipodi:role="line"
          id="tspan5"
          style="font-size:8.46667px;fill:#008000;stroke:#008000;stroke-width:0.264583"
-         x="78.855873"
-         y="16.896313">Planning</tspan></text>
+         x="78.326706"
+         y="13.721314">Hypothesis</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:8.46667px;line-height:1.15;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#ff0000;stroke:#ff0000;stroke-width:0.264583"
@@ -121,7 +121,7 @@
          id="tspan7"
          style="font-size:8.46667px;fill:#ff0000;stroke:#ff0000;stroke-width:0.264583"
          x="122.65815"
-         y="40.743412">Evaluation</tspan></text>
+         y="40.743412">Review</tspan></text>
     <path
        style="fill:none;stroke:#ff0000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#RoundedArrow)"
        d="M 89.346639,45.080053 C 162.7387,112.4096 170.72019,-29.638941 95.843659,29.853449"
@@ -147,6 +147,6 @@
          id="tspan10"
          style="font-size:8.46667px;fill:#000080;stroke:#000080;stroke-width:0.264583"
          x="35.105953"
-         y="41.619476">Execution</tspan></text>
+         y="41.619476">Analyses</tspan></text>
   </g>
 </svg>
