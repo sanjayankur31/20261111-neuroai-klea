@@ -90,6 +90,55 @@
   \alert{Weak} guarantee of correctness
 \end{frame}
 
+\begin{frame}[c]{KLEA: separates concerns; anchors in evidence}
+  \begin{columns}
+    \begin{column}{0.45\textwidth}
+      \includegraphics[keepaspectratio,width=1\textwidth]{99_images/klea-arch-info.png}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item \alert{Separate LLMs} hypothesize, execute, and review.
+        \item Nodes \alert{reference} evidence, or \alert{fail to proceed}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{1em}
+  Prevents \alert{biases, assumptions leaking} between LLMs; \alert{"gaming"} success criteria; provides \alert{reference/provenance} chain
+
+  \alert{Strengthens} correctness guarantee
+\end{frame}
+\begin{frame}[c]
+  \begin{center}
+    \includegraphics[width=0.6\textwidth]{99_images/klea-logo.png}\\
+    {\huge\url{https://klea.science}}\\\vspace{2ex}
+
+    \begin{columns}
+      \centering
+      \begin{column}{0.25\textwidth}
+        \includegraphics[keepaspectratio,width=0.9\textwidth]{99_images/biofair-logo.png}
+      \end{column}
+      \begin{column}{0.25\textwidth}
+        \includegraphics[keepaspectratio,width=\textwidth]{99_images/logo-large.png}
+      \end{column}
+      \begin{column}{0.25\textwidth}
+        \includegraphics[keepaspectratio,width=\textwidth]{99_images/OSB logo new dark.png}\\
+      \end{column}
+      \begin{column}{0.15\textwidth}
+        \includegraphics[keepaspectratio,height=4ex]{99_images/OpenWormLogo.png}\\
+      \end{column}
+    \end{columns}\vspace{2ex}
+
+    MIT licensed: unrestricted use (academic \& commercial)
+
+    Contributions, collaborations, use-cases welcome
+  \end{center}
+  \note[item]{KLEA is in active development, funded by BioFAIR UK. We are currently incorporating it into workflows for computational modelling and data analysis in NeuroML, OpenWorm, OSB projects along with the BioFAIR UK projects.}
+\end{frame}
+\end{document}
+
+
+%Remived to reduce slides
 \begin{frame}[c]{KLEA's architecture separates concerns}
   \begin{columns}
     \begin{column}{0.45\textwidth}
