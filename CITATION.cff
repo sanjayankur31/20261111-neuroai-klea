@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "KLEA: Knowledge vaLidated Expert AI Assistant"
+version: 1.0
+license: "CC-by-SA"
+type: software
+abstract: "Presentation on KLEA at UCL NeuroAI 2026"
+message: "https:klea.science"
+authors:
+  - given-names: Ankur
+    family-names: Sinha
+    affiliation: University College London
+    orcid: "https://orcid.org/0000-0001-7568-7167"
+  - given-names: Khanak
+    family-names: Khandelwal
+    affiliation: Indian Institute of Technology Jodhpur, India
+  - given-names: Padraig
+    family-names: Gleeson
+    affiliation: University College London
+    orcid: "https://orcid.org/0000-0001-5963-8576"
+keywords:
+  - AI
+  - neuroscience
+  - harness engineering
+  - MCP
